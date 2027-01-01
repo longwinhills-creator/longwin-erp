@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>仙草凍每日紀錄｜瀧飲山丘</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap">
+<style>
+/* 色票、字體、元件沿用「瀧飲山丘營運系統」assets/style.css */
+:root{color-scheme:light dark;
+--paper:light-dark(#F3EFE5,#141917);--paper-2:light-dark(#FBF9F3,#1B211F);--paper-3:light-dark(#EAE3D3,#232A27);
+--ink:light-dark(#1E2420,#E8E2D3);--ink-2:light-dark(#4B534D,#B7B2A5);--ink-3:light-dark(#646B64,#989A8F);
+--rule:light-dark(#DAD1BE,#2E3633);--rule-strong:light-dark(#B6A98F,#47514C);
+--grass:light-dark(#21302A,#0E1412);--grass-2:light-dark(#2D4038,#1A2420);--grass-ink:#EEE7D7;--grass-ink-2:#B8C2B5;
+--btn:light-dark(#21302A,#35503F);--seal:light-dark(#A6352A,#C0473A);--seal-ink:#FBF3E8;--gold:light-dark(#8E6F3C,#C7A468);
+--ok:light-dark(#2B6B55,#63B596);--warn:light-dark(#8A5A10,#DCA24C);--warn-bg:light-dark(#F4E8D2,#2E2717);--bad:light-dark(#B03A2C,#E2705F);
+--f-display:"LXGW WenKai TC","Kaiti TC","BiauKai","DFKai-SB",serif;--f-head:"Noto Serif TC","Songti TC","PMingLiU",serif;--f-body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.6 var(--f-body);font-variant-numeric:tabular-nums;overflow-x:clip}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:16px}
+.panel{background:var(--paper-2);border:1px solid var(--rule);border-radius:3px;padding:16px}
+h2{margin:0;font:600 22px/1.3 var(--f-head);letter-spacing:.06em}
+.sec>header{display:flex;align-items:baseline;justify-content:space-between;gap:6px 12px;flex-wrap:wrap;padding-bottom:6px;margin-bottom:14px;border-bottom:3px double var(--rule-strong)}
+.mut{color:var(--ink-3);font-size:14px}
+button,select{font:500 15px var(--f-body);min-height:44px;padding:0 16px;border-radius:3px;border:1px solid var(--rule-strong);background:transparent;color:var(--ink);cursor:pointer}
+button:hover{background:var(--paper-3)}
+button.pri{background:var(--btn);border-color:var(--btn);color:var(--grass-ink)}
+button[disabled]{opacity:.45;cursor:default}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-right:6px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.plaque{position:relative;overflow:hidden;background:var(--grass);color:var(--grass-ink);padding-block:16px 34px}
+.mtn{position:absolute;inset:auto 0 -1px;width:100%;height:64px}
+.mtn path{fill:var(--grass-2)}.mtn .far{opacity:.55}
+.plaque .wrap{position:relative}
+.brand{font:400 18px/1 var(--f-display);letter-spacing:.12em}.brand span{font:400 14px var(--f-body);color:var(--grass-ink-2);letter-spacing:.08em;margin-left:10px}
+.tr{display:flex;align-items:center;gap:16px;margin-top:16px}
+.seal{flex:none;width:58px;height:58px;display:grid;place-items:center;background:var(--seal);color:var(--seal-ink);border-radius:4px;font:400 34px/1 var(--f-display);box-shadow:inset 0 0 0 3px var(--seal),inset 0 0 0 4px #fff6ec8c;transform:rotate(-3deg)}
+h1{margin:0;font:400 clamp(28px,6vw,40px)/1.1 var(--f-display);letter-spacing:.08em}
+.tr p{margin:4px 0 0;font-size:14px;color:var(--grass-ink-2)}
+main:not([hidden]){display:grid;gap:28px;padding-block:24px 110px}
+#state{border-left:0;background:var(--warn-bg);color:var(--warn);padding:10px 14px;border-radius:3px;font-size:15px}
+</style>
+<header class="plaque">
+<svg class="mtn" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true"><path class="far" d="M0 70L0 48L90 30L170 44L260 18L360 40L440 26L540 46L640 20L730 38L820 24L930 44L1030 22L1120 40L1200 30L1200 70Z"/><path d="M0 70L0 58L120 44L210 56L320 38L420 54L520 42L640 58L760 40L860 56L980 44L1080 58L1200 46L1200 70Z"/></svg>
+<div class="wrap">
+<div class="brand"><a href="index.html" style="color:inherit;text-decoration:none">瀧飲山丘<span>營運系統</span></a><a href="factory.html" style="color:var(--grass-ink-2);font:400 14px var(--f-body);margin-left:14px;letter-spacing:.04em">← 中央工廠</a></div>
+<div class="tr"><div class="seal" aria-hidden="true">凍</div><div><h1>仙草凍每日紀錄</h1><p>煮幾桶、送哪間店、各處剩幾桶</p></div></div>
+</div>
+</header>
+
+<style>
+#gate{max-width:420px;margin:28px auto}#gate h2{margin-bottom:4px}#gate p{margin:0 0 14px}
+#gate label{display:block;font-size:14px;color:var(--ink-2);margin-bottom:12px}
+#gate input{width:100%;height:46px;padding:0 12px;font:16px var(--f-body);border:1px solid var(--rule-strong);border-radius:3px;background:var(--paper);color:var(--ink)}
+#gerr{color:var(--bad);font-weight:500;margin:12px 0 0!important}#gerr:empty{display:none}#gate button{width:100%}
+</style>
+<div class="wrap" id="state" role="status" style="margin-top:20px">連線到 Google 中…</div>
+<div class="wrap" id="apibox" hidden><form class="panel" id="apiform" style="max-width:520px;margin:28px auto"><h2>連線設定</h2><p class="mut" style="margin:4px 0 14px">這台裝置第一次使用，請貼上「仙草凍每日紀錄_程式」的網頁應用程式網址（Apps Script → 部署 → 管理部署作業，結尾是 /exec）。只存在這台裝置。</p><label style="display:block;font-size:14px;color:var(--ink-2);margin-bottom:12px">網址<input id="apiurl" inputmode="url" autocomplete="off" style="width:100%;height:46px;padding:0 12px;font:16px var(--f-body);border:1px solid var(--rule-strong);border-radius:3px;background:var(--paper);color:var(--ink)"></label><button class="pri" style="width:100%">儲存並連線</button><p id="apierr" role="alert" style="color:var(--bad);font-weight:500;margin:12px 0 0"></p></form></div>
+<div class="wrap" id="gatebox" hidden><form class="panel" id="gate"><h2 id="gt"></h2><p class="mut" id="gp"></p>
+<label>通行碼<input type="password" id="p1" maxlength="64"></label>
+<label id="l2">再輸入一次<input type="password" id="p2" maxlength="64" autocomplete="new-password"></label>
+<button class="pri" id="gb"></button><p id="gerr" role="alert"></p></form></div>
+<main class="wrap" hidden>
+
+<style>
+.locs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.loc{padding:14px;display:flex;flex-direction:column}
+.loc h3{margin:0;font:600 17px/1.3 var(--f-head);letter-spacing:.04em}
+.big{font:600 clamp(26px,6vw,42px)/1.15 var(--f-head)}
+.big small{font:400 14px var(--f-body);color:var(--ink-3);margin-left:4px;white-space:nowrap}
+.bar{display:flex;height:14px;background:var(--paper-3);border-radius:2px;overflow:hidden;margin:8px 0 10px}
+.bar i{background:var(--c);border-right:1px solid var(--paper-2)}
+.loc ul{list-style:none;margin:0 0 8px;padding:0}
+.loc li{display:flex;justify-content:space-between;gap:4px;padding:5px 0;border-bottom:1px dashed var(--rule);font-size:15px}
+.loc li b{font-size:17px}
+.loc p{margin:auto 0 0;font-size:13px;line-height:1.5;color:var(--ink-3)}
+.over{color:var(--bad)!important;font-weight:700}
+@media(max-width:560px){.locs{gap:8px}.loc{padding:10px 8px}.loc li{font-size:14px}.dot{width:8px;height:8px;margin-right:4px}.big small{display:block;margin:0}}
+</style>
+<section class="sec">
+<header><h2>現在存貨</h2><span class="mut" id="sum"></span></header>
+<div class="locs" id="locs"></div>
+</section>
+
+<style>
+.dates{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.dates input{font:500 16px var(--f-body);height:44px;padding:0 10px;border:1px solid var(--rule-strong);border-radius:3px;background:var(--paper-2);color:var(--ink)}
+.dates .ar{padding:0;width:44px;font-size:20px}
+.forms{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){.forms{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.forms h3{margin:0;font:600 18px/1.3 var(--f-head)}
+.forms p{margin:2px 0 8px}
+.in{width:100%;border-collapse:collapse;table-layout:fixed}
+.in th{font-weight:500;font-size:14px;color:var(--ink-3);padding:4px 3px;border-bottom:1px solid var(--rule-strong)}
+.in th:first-child{width:5.4em;text-align:left}
+.in td,.in tbody th{padding:6px 3px;border-bottom:1px solid var(--rule);text-align:center;vertical-align:top}
+.in tbody th{color:var(--ink);font-size:15px;font-weight:500;text-align:left;line-height:44px;white-space:nowrap;padding-inline:0}
+.in input{width:100%;height:44px;text-align:center;font:500 18px var(--f-body);border:1px solid var(--rule-strong);border-radius:3px;background:var(--paper);color:var(--ink)}
+.in input.ed{border-color:var(--gold);border-width:2px}
+.in input[aria-invalid=true]{border-color:var(--bad);border-width:2px}
+.in input::placeholder{color:var(--ink-3);opacity:.6}
+.in small{display:block;font-size:13px;color:var(--ink-3);line-height:1.5}
+.in tfoot td,.in tfoot th{border:0;font-size:15px;font-weight:700;color:var(--ink);padding-top:8px;text-align:center}
+.in tfoot th{text-align:left;padding-left:0}
+#note{width:100%;height:44px;font:16px var(--f-body);padding:0 12px;border:1px solid var(--rule-strong);border-radius:3px;background:var(--paper-2);color:var(--ink)}
+.after{display:grid;gap:12px;margin-top:16px}
+.after label{font-size:14px;color:var(--ink-2)}
+#alerts{margin:0;padding:10px 14px 10px 32px;background:var(--warn-bg);color:var(--warn);border-radius:3px;font-size:15px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+</style>
+<section class="sec">
+<header><h2>登記</h2>
+<div class="dates"><button class="ar" id="prev" aria-label="前一天">‹</button><input type="date" id="date" aria-label="日期"><button class="ar" id="next" aria-label="後一天">›</button><button id="today">今天</button></div></header>
+<div class="forms">
+<div class="panel"><h3>煮製與配送</h3><p class="mut">單位是桶，沒有就留空白。</p><table class="in" id="move"></table></div>
+<div class="panel"><h3>盤點存貨</h3><p class="mut">打烊後實際剩幾桶，賣完填 0，沒盤留空白。</p><table class="in" id="count"></table></div>
+</div>
+<div class="after">
+<ul id="alerts" hidden></ul>
+<label>備註<input id="note" data-k="備註" maxlength="200" autocomplete="off" placeholder="例如：桂花這桶偏軟"></label>
+<div class="row"><button class="pri" id="save">儲存</button><button id="copy">複製當天回報</button></div>
+</div>
+</section>
+
+<style>
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+select{background:var(--paper-2);padding:0 10px}
+#sheet{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--rule-strong);border-radius:3px;color:var(--ink);font-weight:500;font-size:15px;text-decoration:none}#sheet:hover{background:var(--paper-3)}
+.log{width:100%;border-collapse:collapse;font-size:15px}
+.log th{font-weight:500;font-size:14px;color:var(--ink-3);text-align:left;padding:6px 8px;border-bottom:1px solid var(--rule-strong);white-space:nowrap}
+.log td{padding:10px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
+.log td>b{font-size:17px}
+.log small{display:block;font-size:13px;color:var(--ink-2);line-height:1.5}
+.log .d{font:600 17px/1.4 var(--f-head);white-space:nowrap}
+.log .a{white-space:nowrap;text-align:right}
+.log .a button{min-height:40px;padding:0 10px;font-size:14px}
+.log .memo td{padding-top:0;color:var(--ink-2);font-size:14px}
+.log .has td{border-bottom:0}
+.del{border-color:var(--bad);color:var(--bad)}
+#empty{text-align:center;padding:28px 16px}
+#empty b{font:600 18px var(--f-head)}#empty p{margin:6px 0 0;color:var(--ink-2)}
+@media(max-width:760px){
+.log thead{display:none}.log tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding-block:12px;border-bottom:1px solid var(--rule)}
+.log td{border:0;padding:4px 6px 4px 0}.log td[data-l]::before{content:attr(data-l);display:block;font-size:13px;color:var(--ink-3)}
+.log .d{grid-column:1/3;align-self:center}.log .a{grid-column:3;grid-row:1}
+.log .has{border-bottom:0;padding-bottom:0}.log .memo td{grid-column:1/-1}.log .memo{padding-top:4px}
+.log .ask .d{grid-column:1/-1}.log .ask .a{grid-column:1/-1;grid-row:2;text-align:left}
+}
+#dirty{position:fixed;inset:auto 0 0;background:var(--grass);color:var(--grass-ink);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--gold);z-index:5}
+#dirty div{max-width:1148px;margin:auto;display:flex;gap:10px;align-items:center;justify-content:space-between}
+#dirty span{font-size:15px}#dirty .row{flex-wrap:nowrap}
+#dirty button{color:var(--grass-ink);border-color:var(--grass-ink-2);white-space:nowrap}#dirty button:hover{background:var(--grass-2)}#dirty .pri{background:var(--seal);border-color:var(--seal);color:var(--seal-ink)}
+#toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--grass);color:var(--grass-ink);border:1px solid var(--gold);padding:9px 16px;border-radius:3px;font-size:15px;z-index:9;max-width:calc(100vw - 32px)}
+#out{width:100%;height:210px;font:15px/1.6 var(--f-body);padding:12px;background:var(--paper-2);color:var(--ink);border:1px solid var(--rule-strong)}
+</style>
+<section class="sec">
+<header><h2>歷史紀錄</h2><div class="tools"><select id="month" aria-label="月份"></select><a id="sheet" target="_blank" rel="noopener" hidden>打開試算表</a></div></header>
+<p class="mut" id="msum" style="margin:0 0 10px"></p>
+<div class="panel" id="logbox" hidden><table class="log"><thead><tr><th>日期</th><th>煮製</th><th>送學士店</th><th>送昌平店</th><th>倉庫剩</th><th>學士店剩</th><th>昌平店剩</th><th></th></tr></thead><tbody id="log"></tbody></table></div>
+<div class="panel" id="empty" hidden><b>還沒有紀錄</b><p>第一次使用，先在上面把倉庫和兩店現在剩幾桶填進「盤點存貨」，之後的存貨就從這個數字往下算。</p></div>
+</section>
+</main>
+<div id="dirty" hidden><div><span id="dtext"></span><span class="row"><button id="drop">放棄</button><button class="pri" id="save2">儲存</button></span></div></div>
+<div id="toast" role="status" hidden></div>
+
+<script>
+{
+const F=[{n:'原味',s:'原',c:'light-dark(#3b2c21,#cdb8a2)'},{n:'檸檬草',s:'檸',c:'light-dark(#6f9a2e,#a3cc66)'},{n:'桂花',s:'桂',c:'light-dark(#c98a16,#ecb94a)'},{n:'茶花',s:'茶',c:'light-dark(#c4577a,#ea93ae)'}];
+// 各位置：進、出、盤點都用欄位名稱對應
+const L=[
+ {n:'倉庫',cap:44,cnt:'盤點倉庫',inn:['煮製'],out:['配送學士店','配送昌平店']},
+ {n:'學士店',cap:12,cnt:'盤點學士店',inn:['配送學士店'],out:[]},
+ {n:'昌平店',cap:24,cnt:'盤點昌平店',inn:['配送昌平店'],out:[]}];
+const MOVE=[['煮製','煮'],['配送學士店','送學士店'],['配送昌平店','送昌平店']],COUNT=L.map(l=>[l.cnt,l.n]),NUMS=[...MOVE,...COUNT].map(x=>x[0]);
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const day=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const shift=(s,n)=>{const d=day(s);d.setDate(d.getDate()+n);return iso(d)};
+const md=s=>{const d=day(s);return `${d.getMonth()+1}/${d.getDate()}`},wd=s=>'日一二三四五六'[day(s).getDay()];
+const now=()=>iso(new Date()),r1=x=>Math.round(x*10)/10;
+const isNum=v=>typeof v==='number'&&isFinite(v);
+const clean=v=>String(v).normalize('NFKC').trim();
+const okNum=v=>v===''||/^\d{1,3}(\.\d)?$/.test(v);
+const DK='jellyDailyDraft';
+let ready=false,saving=false,store={},edits={},date=now(),asking=null,month='',loaded=0,lastToday=now();
+
+// 一天的資料：已存的內容疊上還沒儲存的修改
+function merged(d){
+  const b=structuredClone(store[d]||{}),e=edits[d]||{};
+  for(const k in e){
+    if(k==='備註'){b.備註=e[k];continue}
+    const[f,n]=k.split('|');b[f]={...(b[f]||{})};
+    if(e[k]===''||!okNum(e[k]))delete b[f][n];else b[f][n]=Number(e[k]);
+  }
+  return b;
+}
+const val=(r,f,n)=>isNum(r?.[f]?.[n])?r[f][n]:null;
+const tot=(r,f)=>r1(F.reduce((s,x)=>s+(val(r,f,x.n)||0),0));
+// 某天打烊後各位置各口味：book＝帳上推算，v＝最後採用（有盤點就用盤點）
+function stockAt(d,own){
+  const s=L.map(()=>F.map(()=>({v:0,book:0,at:null})));
+  const ds=Object.keys(store).filter(x=>x<d).sort();
+  const step=(r,x)=>L.forEach((l,i)=>F.forEach((f,j)=>{const c=s[i][j];
+    c.book=r1(c.v+l.inn.reduce((a,k)=>a+(val(r,k,f.n)||0),0)-l.out.reduce((a,k)=>a+(val(r,k,f.n)||0),0));
+    const q=val(r,l.cnt,f.n);c.v=q===null?c.book:q;if(q!==null)c.at=x}));
+  ds.forEach(x=>step(store[x],x));step(own||{},d);return s;
+}
+const sumL=a=>r1(a.reduce((x,c)=>x+c.v,0));
+
+function drawStock(){
+  const t=now(),s=stockAt(t,store[t]);
+  $('locs').innerHTML=L.map((l,i)=>{const a=s[i],all=sumL(a),ats=a.map(c=>c.at),old=ats.filter(Boolean).sort()[0];
+    const msg=!old?'還沒盤點過':ats.includes(null)?'有口味還沒盤點過':old===t?'今天已盤點':i?`${md(old)} 盤點，之後只加送到的，還沒扣賣掉的`:`${md(old)} 盤點，之後依煮、送推算`;
+    return `<div class="panel loc"><h3>${l.n}</h3><div class="big${all<0?' over':''}">${all}<small>／可放 ${l.cap} 桶</small></div><div class="bar">${F.map((f,j)=>`<i style="--c:${f.c};width:${Math.max(0,a[j].v)/Math.max(l.cap,all)*100}%"></i>`).join('')}</div><ul>${F.map((f,j)=>`<li><span><i class="dot" style="--c:${f.c}"></i>${f.n}</span><b class="${a[j].v<0?'over':''}">${a[j].v}</b></li>`).join('')}</ul><p class="${all>l.cap?'over':''}">${all>l.cap?`超過容量 ${r1(all-l.cap)} 桶。`:''}${msg}</p></div>`}).join('');
+  $('sum').textContent='三處合計 '+F.map((f,j)=>f.n+' '+r1(s.reduce((x,a)=>x+a[j].v,0))).join('、')+`，共 ${r1(s.reduce((x,a)=>x+sumL(a),0))} 桶`;
+}
+
+const table=(cols,book)=>`<thead><tr><th>口味</th>${cols.map(c=>`<th>${c[1]}</th>`).join('')}</tr></thead><tbody>${F.map((f,j)=>`<tr><th scope="row"><i class="dot" style="--c:${f.c}"></i>${f.n}</th>${cols.map((c,i)=>`<td><input id="i-${NUMS.indexOf(c[0])}-${j}" data-k="${c[0]}|${f.n}" inputmode="decimal" autocomplete="off" aria-label="${f.n} ${c[1]}" placeholder="${book?'':'0'}">${book?`<small id="b-${i}-${j}"></small>`:''}</td>`).join('')}</tr>`).join('')}</tbody><tfoot><tr><th>合計</th>${cols.map(c=>`<td id="t-${NUMS.indexOf(c[0])}"></td>`).join('')}</tr></tfoot>`;
+$('move').innerHTML=table(MOVE,false);$('count').innerHTML=table(COUNT,true);
+const fields=[...document.querySelectorAll('[data-k]')];
+
+function drawForm(){
+  const e=edits[date]||{},r=merged(date),s=stockAt(date,r);
+  $('date').value=date;$('date').max=now();$('next').disabled=date>=now();$('today').disabled=date===now();
+  for(const el of fields){const k=el.dataset.k;let v;
+    if(k in e)v=e[k];else if(k==='備註')v=store[date]?.備註||'';else{const[f,n]=k.split('|');v=val(store[date],f,n)??''}
+    if(document.activeElement!==el&&el.value!==String(v))el.value=v;
+    el.classList.toggle('ed',k in e);
+    if(k!=='備註')el.setAttribute('aria-invalid',k in e&&!okNum(e[k]));
+  }
+  NUMS.forEach((f,i)=>{const any=F.some(x=>val(r,f,x.n)!==null);$('t-'+i).textContent=any||i<3?tot(r,f):'未盤'});
+  L.forEach((l,i)=>F.forEach((f,j)=>{const b=$(`b-${i}-${j}`);b.textContent='帳上 '+s[i][j].book;b.classList.toggle('over',s[i][j].book<0)}));
+  const al=[];
+  F.forEach((f,j)=>{const c=s[0][j];if(c.book<0)al.push(`${f.n}送出的比倉庫帳上多 ${r1(-c.book)} 桶，請確認煮製、配送或前一次盤點。`)});
+  L.forEach((l,i)=>{const a=sumL(s[i]);if(a>l.cap)al.push(`${l.n}會有 ${a} 桶，超過可放的 ${l.cap} 桶。`)});
+  if(Object.entries(e).some(([k,v])=>k!=='備註'&&!okNum(v)))al.push('框紅的格子請填數字，最多一位小數。');
+  $('alerts').hidden=!al.length;$('alerts').innerHTML=al.map(x=>`<li>${x}</li>`).join('');
+  const ds=Object.keys(edits).sort();
+  $('dirty').hidden=!ds.length;$('dtext').textContent=ds.map(md).join('、')+' 還沒儲存';
+  $('save').disabled=$('save2').disabled=!ready||saving||!ds.length;$('save').textContent=$('save2').textContent=saving?'儲存中…':'儲存';
+}
+const brk=(g)=>F.map((f,j)=>{const v=g(f,j);return v===null||v===0?'':`${f.s}${v}`}).filter(Boolean).join(' ');
+function drawLog(){
+  const ds=Object.keys(store).sort().reverse(),ms=[...new Set(ds.map(d=>d.slice(0,7)))];
+  if(month!=='all'&&!ms.includes(month))month=ms[0]||'';
+  $('month').innerHTML=ms.map(m=>`<option value="${esc(m)}">${+m.slice(0,4)} 年 ${+m.slice(5)} 月</option>`).join('')+'<option value="all">全部</option>';$('month').value=month;
+  const show=ds.filter(d=>month==='all'||d.startsWith(month));
+  $('empty').hidden=!ready||ds.length>0;$('logbox').hidden=!ds.length;$('month').hidden=!ds.length;
+  const T=f=>r1(show.reduce((a,d)=>a+tot(store[d],f),0));
+  $('msum').textContent=ds.length?`${show.length} 天，煮 ${T('煮製')} 桶，送學士店 ${T('配送學士店')} 桶，送昌平店 ${T('配送昌平店')} 桶`:'';
+  $('log').innerHTML=show.map(d=>{const r=store[d],s=stockAt(d,r),ask=asking===d,memo=r.備註;
+    return `<tr class="${memo?'has ':''}${ask?'ask':''}"><td class="d">${md(d)}（${wd(d)}）</td>${MOVE.map(c=>`<td data-l="${c[1]}">${tot(r,c[0])?`<b>${tot(r,c[0])}</b><small>${brk(f=>val(r,c[0],f.n))}</small>`:'<span class="mut">無</span>'}</td>`).join('')}${L.map((l,i)=>{const n=F.filter(f=>val(r,l.cnt,f.n)!==null).length;return `<td data-l="${l.n}剩"><b>${sumL(s[i])}</b><small>${brk((f,j)=>s[i][j].v)}</small><small class="mut">${n===F.length?'已盤點':n?'部分盤點':'推算'}</small></td>`}).join('')}<td class="a">${ask?`<button class="del" data-yes="${d}">確定刪除 ${md(d)}</button> <button data-no>取消</button>`:`<button data-edit="${d}">修改</button> <button data-del="${d}">刪除</button>`}</td></tr>${memo?`<tr class="memo"><td colspan="8">備註：${esc(memo)}</td></tr>`:''}`}).join('');
+}
+const draw=()=>{drawStock();drawForm();drawLog()};
+let tt;function toast(m){$('toast').textContent=m;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,2600)}
+const state=m=>{$('state').hidden=!m;$('state').textContent=m||''};
+const keep=()=>{try{Object.keys(edits).length?localStorage.setItem(DK,JSON.stringify(edits)):localStorage.removeItem(DK)}catch(e){}};
+const go=d=>{if(!d||d>now())d=now();date=d;document.activeElement?.blur?.();drawForm()};
+
+document.addEventListener('input',ev=>{const el=ev.target,k=el.dataset?.k;if(!k)return;
+  const v=k==='備註'?el.value:clean(el.value),e=edits[date]||(edits[date]={});
+  const old=k==='備註'?(store[date]?.備註||''):String(val(store[date],...k.split('|'))??'');
+  if(v===old)delete e[k];else e[k]=v;
+  if(!Object.keys(e).length)delete edits[date];
+  keep();drawForm()});
+$('prev').onclick=()=>go(shift(date,-1));$('next').onclick=()=>go(shift(date,1));$('today').onclick=()=>go(now());
+$('date').onchange=e=>go(e.target.value);
+$('drop').onclick=()=>{edits={};keep();document.activeElement?.blur?.();drawForm();toast('已放棄未儲存的修改')};
+async function save(){
+  if(!ready||saving)return;
+  for(const d of Object.keys(edits))if(Object.entries(edits[d]).some(([k,v])=>k!=='備註'&&!okNum(v))){go(d);return toast(md(d)+' 有格子不是數字，請先修正')}
+  const sent=structuredClone(edits),ds=Object.keys(sent).sort();if(!ds.length)return;
+  saving=true;drawForm();
+  try{const res=await api('jdSave',sent);
+    for(const d of ds){for(const k in sent[d])if(edits[d]&&edits[d][k]===sent[d][k])delete edits[d][k];if(edits[d]&&!Object.keys(edits[d]).length)delete edits[d]}
+    keep();take(res);toast('已儲存 '+ds.map(md).join('、'))}
+  catch(e){toast(e instanceof NoAuth?'請重新輸入通行碼，數字還留著':'沒有存成功，數字還留在格子裡，請再按一次儲存')}
+  saving=false;if(ready)draw();
+}
+$('save').onclick=$('save2').onclick=save;
+$('month').onchange=e=>{month=e.target.value;drawLog()};
+$('log').onclick=async ev=>{const b=ev.target.closest('button');if(!b)return;const q=b.dataset;
+  if(q.edit){go(q.edit);$('date').closest('section').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+  else if(q.del){asking=q.del;drawLog()}
+  else if('no'in q){asking=null;drawLog()}
+  else if(q.yes){b.disabled=true;b.textContent='刪除中…';try{const res=await api('jdDelete',q.yes);delete edits[q.yes];keep();take(res);toast('已刪除 '+md(q.yes))}catch(e){toast('沒有刪除成功，請再試一次')}asking=null;draw()}};
+function report(){
+  const r=merged(date),s=stockAt(date,r),ln=g=>F.map((f,j)=>[f.n,g(f,j)]).filter(x=>x[1]).map(x=>x.join(' ')).join('、');
+  const mv=MOVE.map(c=>`${c[1]}：${tot(r,c[0])?`${ln(f=>val(r,c[0],f.n))}（共 ${tot(r,c[0])} 桶）`:'無'}`);
+  const st=L.map((l,i)=>`${l.n}：${F.map((f,j)=>f.n+' '+s[i][j].v).join('、')}（共 ${sumL(s[i])} 桶${F.every(f=>val(r,l.cnt,f.n)!==null)?'':'，推算'}）`);
+  return `${md(date)}（${wd(date)}）仙草凍\n${mv.join('\n')}\n\n存貨\n${st.join('\n')}${r.備註?'\n\n備註：'+r.備註:''}`;
+}
+$('copy').onclick=async()=>{const t=report();$('out')?.remove();try{await navigator.clipboard.writeText(t);toast('已複製，可以貼到 LINE')}catch(e){const a=document.createElement('textarea');a.id='out';a.readOnly=true;a.value=t;$('copy').parentNode.after(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}if(ok)a.remove();toast(ok?'已複製，可以貼到 LINE':'請手動複製下面的文字')}};
+// 營運系統版：用 fetch 呼叫 Apps Script 的 doPost（網址只存在這台裝置，不放在程式碼裡）
+const AK='jellyApi',APIRE=/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/;
+let API='';try{API=localStorage.getItem(AK)||''}catch(e){}
+{const m=/[#&]api=([^&]+)/.exec(location.hash);if(m){const u=decodeURIComponent(m[1]);if(APIRE.test(u)){API=u;try{localStorage.setItem(AK,u)}catch(e){}}history.replaceState(null,'',location.pathname+location.search)}}
+const ACT={jdStatus:'status',jdSetPass:'setPass',jdLogin:'login',jdLoad:'load',jdSave:'save',jdDelete:'delete'};
+const call=async(fn,...a)=>{
+  const q={action:ACT[fn]};
+  if(fn==='jdSetPass'||fn==='jdLogin')q.pass=a[0];else if(fn!=='jdStatus'){q.token=a[0];if(fn==='jdSave')q.changes=a[1];if(fn==='jdDelete')q.date=a[1]}
+  const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(q),redirect:'follow'});
+  if(!r.ok)throw new Error('HTTP '+r.status);
+  const res=await r.json();if(res&&res.error&&fn!=='jdSetPass'&&fn!=='jdLogin')throw new Error(res.error);return res};
+function askApi(msg){state('');$('apibox').hidden=false;$('apiurl').value=API;$('apierr').textContent=msg||''}
+$('apiform').onsubmit=ev=>{ev.preventDefault();const u=$('apiurl').value.trim();if(!APIRE.test(u))return $('apierr').textContent='網址格式不對，要是 https://script.google.com/macros/s/…/exec';API=u;try{localStorage.setItem(AK,u)}catch(e){}$('apibox').hidden=true;state('連線到 Google 中…');boot()};
+const TK='jellyToken',main=document.querySelector('main');let token='',setting=false;
+try{token=localStorage.getItem(TK)||''}catch(e){}
+const setTk=t=>{token=t;try{t?localStorage.setItem(TK,t):localStorage.removeItem(TK)}catch(e){}};
+class NoAuth extends Error{}
+const api=async(fn,...a)=>{const res=await call(fn,token,...a);if(res&&res.auth===false){setTk('');gate(true);throw new NoAuth()}return res};
+function gate(has){setting=!has;ready=false;main.hidden=true;$('dirty').hidden=true;state('');$('gatebox').hidden=false;
+  $('gt').textContent=has?'請輸入通行碼':'設定通行碼';$('gp').textContent=has?'輸入一次後，這台裝置會記住。':'第一次使用，請設一組至少 6 個字的通行碼。之後在其他裝置打開時要輸入。';
+  $('l2').hidden=has;$('p1').autocomplete=has?'current-password':'new-password';$('gb').textContent=has?'進入':'設定並進入';$('p1').value=$('p2').value='';$('gerr').textContent=''}
+$('gate').onsubmit=async ev=>{ev.preventDefault();const p=$('p1').value;
+  if(setting&&p.length<6)return $('gerr').textContent='通行碼至少 6 個字';
+  if(setting&&p!==$('p2').value)return $('gerr').textContent='兩次輸入不一樣';
+  $('gb').disabled=true;$('gerr').textContent='';
+  try{const res=await call(setting?'jdSetPass':'jdLogin',p);if(res.token){setTk(res.token);$('gatebox').hidden=true;$('p1').value=$('p2').value='';state('正在讀取 Google 試算表…');await load()}else $('gerr').textContent=res.error}
+  catch(e){$('gerr').textContent='連不上 Google，請再試一次'}
+  $('gb').disabled=false};
+const take=res=>{main.hidden=false;store=res.days;loaded=Date.now();ready=true;$('sheet').href=res.sheetUrl;$('sheet').hidden=false;state('')};
+async function load(){
+  const timer=setTimeout(()=>{if(!ready)state('Google 回應比較慢，請再等一下。填好的數字會先留在這台裝置。')},12000);
+  try{take(await api('jdLoad'))}catch(e){if(!(e instanceof NoAuth)&&!ready)state('讀不到 Google 試算表，請重新整理這一頁。填好的數字會留在這台裝置。')}
+  clearTimeout(timer);if(ready)draw();
+}
+try{edits=JSON.parse(localStorage.getItem(DK))||{}}catch(e){}
+async function boot(){if(!API)return askApi();if(token)return load();try{gate((await call('jdStatus')).hasPass)}catch(e){askApi('連不上這個網址，請確認是最新的部署網址。')}}
+boot();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ready&&!saving&&Date.now()-loaded>60000)load()});
+setInterval(()=>{if(now()!==lastToday){if(date===lastToday&&!edits[date])date=now();lastToday=now();if(ready)draw()}},30000);
+}
+</script>
+</body>
+</html>
