@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>人員與帳號｜瀧飲山丘</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .hd { background: var(--grass); color: var(--grass-ink); padding: 18px 0 20px; }
+  .hd a { color: var(--grass-ink-2); }
+  .hd h1 { margin: 8px 0 0; font: 400 clamp(26px, 5vw, 36px)/1.2 var(--f-display); letter-spacing: .08em; }
+  .hd p { margin: 4px 0 0; color: var(--grass-ink-2); font-size: 14px; }
+  main.wrap { display: grid; gap: 24px; padding-block: 18px 80px; }
+  .note { background: var(--warn-bg); color: var(--warn); padding: 10px 14px; border-radius: 3px; }
+  .note:empty { display: none; }
+  .pw { background: var(--ok-bg); border: 1px solid var(--ok); padding: 14px; border-radius: 3px; }
+  .pw b { font: 600 22px/1.4 ui-monospace, Menlo, monospace; letter-spacing: .06em; }
+  table.ppl { width: 100%; border-collapse: collapse; font-size: 15px; }
+  .ppl th { text-align: left; font-weight: 500; font-size: 13px; color: var(--ink-3); padding: 6px 8px; border-bottom: 1px solid var(--rule-strong); white-space: nowrap; }
+  .ppl td { padding: 8px; border-bottom: 1px solid var(--rule); vertical-align: middle; }
+  .ppl select, .ppl input, form.add select, form.add input { font: 15px var(--f-body); min-height: 40px; padding: 0 8px; border: 1px solid var(--rule-strong); border-radius: 3px; background: var(--paper); color: var(--ink); max-width: 100%; }
+  .ppl button, form.add button { min-height: 40px; padding: 0 12px; font: 500 14px var(--f-body); border: 1px solid var(--rule-strong); border-radius: 3px; background: transparent; color: var(--ink); cursor: pointer; white-space: nowrap; }
+  button.pri { background: var(--grass); border-color: var(--grass); color: var(--grass-ink); }
+  .off td { color: var(--ink-3); }
+  form.add { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); align-items: end; }
+  form.add label { font-size: 13px; color: var(--ink-2); display: grid; gap: 4px; }
+  @media (max-width: 760px) {
+    .ppl thead { display: none; }
+    .ppl tr { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 10px; padding: 10px 0; border-bottom: 1px solid var(--rule); }
+    .ppl td { border: 0; padding: 2px 0; }
+    .ppl td[data-l]::before { content: attr(data-l); display: block; font-size: 12px; color: var(--ink-3); }
+    .ppl td.act { grid-column: 1 / -1; display: flex; gap: 6px; flex-wrap: wrap; }
+  }
+</style>
+</head>
+<body>
+<header class="hd"><div class="wrap">
+  <a href="index.html">瀧飲山丘 營運系統</a>　<a href="hq.html">← 總部</a>
+  <h1>人員與帳號</h1><p>每個人一組帳號；能開哪些頁面、能改什麼，看「角色」和「所屬據點」</p>
+</div></header>
+<main class="wrap">
+  <div data-erp-who></div>
+  <div class="note" id="msg" role="status">請先登入</div>
+  <div class="pw" id="pw" hidden></div>
+
+  <section class="sec" id="addSec" hidden>
+    <header><h2>新增人員</h2></header>
+    <div class="panel">
+      <form class="add" id="add">
+        <label>姓名<input name="姓名" required maxlength="30" autocomplete="off"></label>
+        <label>所屬據點<select name="所屬據點" id="addLoc"></select></label>
+        <label>角色<select name="角色代碼" id="addRole"></select></label>
+        <label>登入帳號（英數字，可先不填）<input name="帳號" maxlength="30" autocomplete="off" autocapitalize="off" spellcheck="false" pattern="[A-Za-z0-9._-]+"></label>
+        <button class="pri">新增</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="sec" id="listSec" hidden>
+    <header><h2>人員</h2><span class="aside" id="count"></span></header>
+    <div class="panel tbl-wrap"><table class="ppl"><thead><tr><th>代碼</th><th>姓名</th><th>所屬據點</th><th>角色</th><th>在職</th><th>帳號</th><th>最後登入</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+  </section>
+</main>
+<script src="assets/erp-auth.js"></script>
+<script>
+(function () {
+  var $ = function (i) { return document.getElementById(i); }, esc = ERPA.esc;
+  var me = null, people = [], roles = [], locs = [], accts = {}, isAdmin = false;
+
+  function msg(t) { $('msg').textContent = t || ''; }
+  function showPw(acct, pw) {
+    $('pw').hidden = false;
+    $('pw').innerHTML = '帳號 <b>' + esc(acct) + '</b> 的臨時密碼：<b>' + esc(pw) + '</b>' +
+      '<p class="small">只會顯示這一次。請當面交給本人；第一次登入會要求改成自己的密碼。</p><button type="button" id="pwok">我記下了，隱藏</button>';
+    $('pwok').onclick = function () { $('pw').hidden = true; $('pw').innerHTML = ''; };
+    $('pw').scrollIntoView({ block: 'center' });
+  }
+  function opts(list, val, key, label, empty) {
+    return (empty ? '<option value="">' + empty + '</option>' : '') + list.map(function (x) {
+      return '<option value="' + esc(x[key]) + '"' + (String(x[key]) === String(val) ? ' selected' : '') + '>' + esc(label(x)) + '</option>';
+    }).join('');
+  }
+  var roleLabel = function (r) { return r.角色代碼 + '・' + r.角色名稱; };
+  var locLabel = function (l) { return l.名稱; };
+
+  function load() {
+    msg('讀取中…');
+    var jobs = [ERPA.call('getMaster', { 工作表: ['人員', '角色', '據點'] })];
+    if (isAdmin) jobs.push(ERPA.call('listAccounts', {}));
+    return Promise.all(jobs).then(function (r) {
+      people = r[0]['人員']; roles = r[0]['角色']; locs = r[0]['據點'].filter(function (l) { return l.啟用 !== '否'; });
+      accts = {};
+      (r[1] || []).forEach(function (a) { (accts[a.人員代碼] = accts[a.人員代碼] || []).push(a); });
+      msg(isAdmin ? '' : '你是營運管理者：可以新增、修改人員；開帳號、重設密碼、設定角色要系統最高管理員。');
+      draw();
+    }, function (e) { msg(e.message); });
+  }
+
+  function draw() {
+    $('addSec').hidden = $('listSec').hidden = false;
+    $('addLoc').innerHTML = opts(locs, '', '據點代碼', locLabel);
+    $('addRole').innerHTML = opts(roles, '', '角色代碼', roleLabel, isAdmin ? '（之後再設）' : '（由最高管理員設定）');
+    $('addRole').disabled = !isAdmin;
+    $('add').querySelector('[name=帳號]').disabled = !isAdmin;
+    $('count').textContent = people.filter(function (p) { return p.啟用 !== '否'; }).length + ' 位在職';
+    $('rows').innerHTML = people.map(function (p) {
+      var a = (accts[p.人員代碼] || [])[0], on = p.啟用 !== '否';
+      var acctCell = !isAdmin ? '—' : a ? esc(a.帳號) + (a.啟用 === '否' ? '（停用）' : a.需重設密碼 === '是' ? '（待改密碼）' : '') : '<span class="muted">沒有帳號</span>';
+      var act = '<button data-save="' + esc(p.人員代碼) + '">儲存</button>';
+      if (isAdmin) {
+        if (!a) act += ' <button data-new="' + esc(p.人員代碼) + '">開帳號</button>';
+        else act += ' <button data-reset="' + esc(a.帳號) + '">重設密碼</button> <button data-toggle="' + esc(a.帳號) + '" data-to="' + (a.啟用 === '否' ? '是' : '否') + '">' + (a.啟用 === '否' ? '啟用帳號' : '停用帳號') + '</button>';
+      }
+      return '<tr class="' + (on ? '' : 'off') + '" data-id="' + esc(p.人員代碼) + '">' +
+        '<td data-l="代碼">' + esc(p.人員代碼) + '</td>' +
+        '<td data-l="姓名"><input name="姓名" value="' + esc(p.姓名) + '" maxlength="30" aria-label="姓名"></td>' +
+        '<td data-l="所屬據點"><select name="所屬據點" aria-label="所屬據點">' + opts(locs, p.所屬據點, '據點代碼', locLabel, '（未設定）') + '</select></td>' +
+        '<td data-l="角色"><select name="角色代碼" aria-label="角色"' + (isAdmin ? '' : ' disabled') + '>' + opts(roles, p.角色代碼, '角色代碼', roleLabel, '（未設定）') + '</select></td>' +
+        '<td data-l="在職"><select name="啟用" aria-label="在職"><option value="是"' + (on ? ' selected' : '') + '>在職</option><option value="否"' + (on ? '' : ' selected') + '>停用</option></select></td>' +
+        '<td data-l="帳號">' + acctCell + '</td>' +
+        '<td data-l="最後登入">' + esc((a && a.最後登入) || '—') + '</td>' +
+        '<td class="act">' + act + '</td></tr>';
+    }).join('');
+  }
+
+  function askAccount(pid) {
+    var p = people.filter(function (x) { return x.人員代碼 === pid; })[0];
+    var acct = prompt('幫「' + (p ? p.姓名 : pid) + '」開的登入帳號（英數字，例如 chen01）：');
+    if (!acct) return null;
+    acct = acct.trim();
+    if (!/^[A-Za-z0-9._-]+$/.test(acct)) { alert('帳號只能用英文字母、數字和 . _ -'); return null; }
+    return acct;
+  }
+
+  $('rows').onclick = function (ev) {
+    var b = ev.target.closest('button'); if (!b) return;
+    var q = b.dataset, job = null;
+    if (q.save) {
+      var tr = b.closest('tr'), d = { 人員代碼: q.save };
+      tr.querySelectorAll('input,select').forEach(function (el) { if (!el.disabled) d[el.name] = el.value === '' ? '' : (el.name === '角色代碼' ? Number(el.value) : el.value); });
+      job = ERPA.call('savePerson', d).then(function () { msg('已儲存 ' + (d.姓名 || q.save)); });
+    } else if (q.new) {
+      var acct = askAccount(q.new); if (!acct) return;
+      job = ERPA.call('saveAccount', { 帳號: acct, 人員代碼: q.new }).then(function (r) { showPw(r.帳號, r.臨時密碼); });
+    } else if (q.reset) {
+      if (!confirm('要重設「' + q.reset + '」的密碼嗎？舊密碼會失效。')) return;
+      job = ERPA.call('resetPassword', { 帳號: q.reset }).then(function (r) { showPw(r.帳號, r.臨時密碼); });
+    } else if (q.toggle) {
+      job = ERPA.call('saveAccount', { 帳號: q.toggle, 啟用: q.to }).then(function () { msg('帳號 ' + q.toggle + (q.to === '是' ? ' 已啟用' : ' 已停用')); });
+    }
+    if (job) { b.disabled = true; job.then(load, function (e) { b.disabled = false; msg(e.message); }); }
+  };
+
+  $('add').onsubmit = function (ev) {
+    ev.preventDefault();
+    var f = ev.target, d = { 姓名: f.姓名.value.trim(), 所屬據點: f.所屬據點.value, 啟用: '是', 到職日: new Date().toISOString().slice(0, 10) };
+    if (isAdmin && f.角色代碼.value) d.角色代碼 = Number(f.角色代碼.value);
+    var acct = isAdmin ? f.帳號.value.trim() : '';
+    var btn = f.querySelector('button'); btn.disabled = true;
+    ERPA.call('savePerson', d).then(function (p) {
+      if (!acct) return null;
+      return ERPA.call('saveAccount', { 帳號: acct, 人員代碼: p.人員代碼 }).then(function (r) { showPw(r.帳號, r.臨時密碼); });
+    }).then(function () { f.reset(); btn.disabled = false; msg('已新增 ' + d.姓名); return load(); }, function (e) { btn.disabled = false; msg(e.message); });
+  };
+
+  ERPA.ready().then(function (u) {
+    me = u; isAdmin = Number(u.角色代碼) === 1;
+    if (!isAdmin && u.可改主檔 !== '是') { msg('這一頁只有系統最高管理員和營運管理者能用。'); return; }
+    load();
+  });
+})();
+</script>
+</body>
+</html>

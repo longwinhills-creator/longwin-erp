@@ -65,11 +65,8 @@ main:not([hidden]){display:grid;gap:28px;padding-block:24px 110px}
 #gerr{color:var(--bad);font-weight:500;margin:12px 0 0!important}#gerr:empty{display:none}#gate button{width:100%}
 </style>
 <div class="wrap" id="state" role="status" style="margin-top:20px">連線到 Google 中…</div>
-<div class="wrap" id="apibox" hidden><form class="panel" id="apiform" style="max-width:520px;margin:28px auto"><h2>連線設定</h2><p class="mut" style="margin:4px 0 14px">這台裝置第一次使用，請貼上「仙草凍每日紀錄_程式」的網頁應用程式網址（Apps Script → 部署 → 管理部署作業，結尾是 /exec）。只存在這台裝置。</p><label style="display:block;font-size:14px;color:var(--ink-2);margin-bottom:12px">網址<input id="apiurl" inputmode="url" autocomplete="off" style="width:100%;height:46px;padding:0 12px;font:16px var(--f-body);border:1px solid var(--rule-strong);border-radius:3px;background:var(--paper);color:var(--ink)"></label><button class="pri" style="width:100%">儲存並連線</button><p id="apierr" role="alert" style="color:var(--bad);font-weight:500;margin:12px 0 0"></p></form></div>
-<div class="wrap" id="gatebox" hidden><form class="panel" id="gate"><h2 id="gt"></h2><p class="mut" id="gp"></p>
-<label>通行碼<input type="password" id="p1" maxlength="64"></label>
-<label id="l2">再輸入一次<input type="password" id="p2" maxlength="64" autocomplete="new-password"></label>
-<button class="pri" id="gb"></button><p id="gerr" role="alert"></p></form></div>
+
+<div class="wrap" data-erp-who style="margin-top:14px"></div>
 <main class="wrap" hidden>
 
 <style>
@@ -108,6 +105,7 @@ main:not([hidden]){display:grid;gap:28px;padding-block:24px 110px}
 .in input{width:100%;height:44px;text-align:center;font:500 18px var(--f-body);border:1px solid var(--rule-strong);border-radius:3px;background:var(--paper);color:var(--ink)}
 .in input.ed{border-color:var(--gold);border-width:2px}
 .in input[aria-invalid=true]{border-color:var(--bad);border-width:2px}
+.in input:disabled{opacity:.55;background:var(--paper-3)}
 .in input::placeholder{color:var(--ink-3);opacity:.6}
 .in small{display:block;font-size:13px;color:var(--ink-3);line-height:1.5}
 .in tfoot td,.in tfoot th{border:0;font-size:15px;font-weight:700;color:var(--ink);padding-top:8px;text-align:center}
@@ -121,6 +119,7 @@ main:not([hidden]){display:grid;gap:28px;padding-block:24px 110px}
 <section class="sec">
 <header><h2>登記</h2>
 <div class="dates"><button class="ar" id="prev" aria-label="前一天">‹</button><input type="date" id="date" aria-label="日期"><button class="ar" id="next" aria-label="後一天">›</button><button id="today">今天</button></div></header>
+<p class="mut" id="permnote" style="margin:0 0 10px"></p>
 <div class="forms">
 <div class="panel"><h3>煮製與配送</h3><p class="mut">單位是桶，沒有就留空白。</p><table class="in" id="move"></table></div>
 <div class="panel"><h3>盤點存貨</h3><p class="mut">打烊後實際剩幾桶，賣完填 0，沒盤留空白。</p><table class="in" id="count"></table></div>
@@ -164,7 +163,7 @@ select{background:var(--paper-2);padding:0 10px}
 #out{width:100%;height:210px;font:15px/1.6 var(--f-body);padding:12px;background:var(--paper-2);color:var(--ink);border:1px solid var(--rule-strong)}
 </style>
 <section class="sec">
-<header><h2>歷史紀錄</h2><div class="tools"><select id="month" aria-label="月份"></select><a id="sheet" target="_blank" rel="noopener" hidden>打開試算表</a></div></header>
+<header><h2>歷史紀錄</h2><div class="tools"><select id="month" aria-label="月份"></select></div></header>
 <p class="mut" id="msum" style="margin:0 0 10px"></p>
 <div class="panel" id="logbox" hidden><table class="log"><thead><tr><th>日期</th><th>煮製</th><th>送學士店</th><th>送昌平店</th><th>倉庫剩</th><th>學士店剩</th><th>昌平店剩</th><th></th></tr></thead><tbody id="log"></tbody></table></div>
 <div class="panel" id="empty" hidden><b>還沒有紀錄</b><p>第一次使用，先在上面把倉庫和兩店現在剩幾桶填進「盤點存貨」，之後的存貨就從這個數字往下算。</p></div>
@@ -173,6 +172,7 @@ select{background:var(--paper-2);padding:0 10px}
 <div id="dirty" hidden><div><span id="dtext"></span><span class="row"><button id="drop">放棄</button><button class="pri" id="save2">儲存</button></span></div></div>
 <div id="toast" role="status" hidden></div>
 
+<script src="assets/erp-auth.js"></script>
 <script>
 {
 const F=[{n:'原味',s:'原',c:'light-dark(#3b2c21,#cdb8a2)'},{n:'檸檬草',s:'檸',c:'light-dark(#6f9a2e,#a3cc66)'},{n:'桂花',s:'桂',c:'light-dark(#c98a16,#ecb94a)'},{n:'茶花',s:'茶',c:'light-dark(#c4577a,#ea93ae)'}];
@@ -259,7 +259,7 @@ function drawLog(){
   const T=f=>r1(show.reduce((a,d)=>a+tot(store[d],f),0));
   $('msum').textContent=ds.length?`${show.length} 天，煮 ${T('煮製')} 桶，送學士店 ${T('配送學士店')} 桶，送昌平店 ${T('配送昌平店')} 桶`:'';
   $('log').innerHTML=show.map(d=>{const r=store[d],s=stockAt(d,r),ask=asking===d,memo=r.備註;
-    return `<tr class="${memo?'has ':''}${ask?'ask':''}"><td class="d">${md(d)}（${wd(d)}）</td>${MOVE.map(c=>`<td data-l="${c[1]}">${tot(r,c[0])?`<b>${tot(r,c[0])}</b><small>${brk(f=>val(r,c[0],f.n))}</small>`:'<span class="mut">無</span>'}</td>`).join('')}${L.map((l,i)=>{const n=F.filter(f=>val(r,l.cnt,f.n)!==null).length;return `<td data-l="${l.n}剩"><b>${sumL(s[i])}</b><small>${brk((f,j)=>s[i][j].v)}</small><small class="mut">${n===F.length?'已盤點':n?'部分盤點':'推算'}</small></td>`}).join('')}<td class="a">${ask?`<button class="del" data-yes="${d}">確定刪除 ${md(d)}</button> <button data-no>取消</button>`:`<button data-edit="${d}">修改</button> <button data-del="${d}">刪除</button>`}</td></tr>${memo?`<tr class="memo"><td colspan="8">備註：${esc(memo)}</td></tr>`:''}`}).join('');
+    return `<tr class="${memo?'has ':''}${ask?'ask':''}"><td class="d">${md(d)}（${wd(d)}）${r.更新人?`<small>${esc(r.更新人)}</small>`:''}</td>${MOVE.map(c=>`<td data-l="${c[1]}">${tot(r,c[0])?`<b>${tot(r,c[0])}</b><small>${brk(f=>val(r,c[0],f.n))}</small>`:'<span class="mut">無</span>'}</td>`).join('')}${L.map((l,i)=>{const n=F.filter(f=>val(r,l.cnt,f.n)!==null).length;return `<td data-l="${l.n}剩"><b>${sumL(s[i])}</b><small>${brk((f,j)=>s[i][j].v)}</small><small class="mut">${n===F.length?'已盤點':n?'部分盤點':'推算'}</small></td>`}).join('')}<td class="a">${ask?`<button class="del" data-yes="${d}">確定刪除 ${md(d)}</button> <button data-no>取消</button>`:`<button data-edit="${d}">${P.fields.length||P.note?'修改':'查看'}</button>${P.del?` <button data-del="${d}">刪除</button>`:''}`}</td></tr>${memo?`<tr class="memo"><td colspan="8">備註：${esc(memo)}</td></tr>`:''}`}).join('');
 }
 const draw=()=>{drawStock();drawForm();drawLog()};
 let tt;function toast(m){$('toast').textContent=m;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,2600)}
@@ -284,7 +284,7 @@ async function save(){
   try{const res=await api('jdSave',sent);
     for(const d of ds){for(const k in sent[d])if(edits[d]&&edits[d][k]===sent[d][k])delete edits[d][k];if(edits[d]&&!Object.keys(edits[d]).length)delete edits[d]}
     keep();take(res);toast('已儲存 '+ds.map(md).join('、'))}
-  catch(e){toast(e instanceof NoAuth?'請重新輸入通行碼，數字還留著':'沒有存成功，數字還留在格子裡，請再按一次儲存')}
+  catch(e){toast(e.code==='ERR'||e.code==='DENY'?e.message+'，數字還留在格子裡':'沒有存成功，數字還留在格子裡，請再按一次儲存')}
   saving=false;if(ready)draw();
 }
 $('save').onclick=$('save2').onclick=save;
@@ -293,7 +293,7 @@ $('log').onclick=async ev=>{const b=ev.target.closest('button');if(!b)return;con
   if(q.edit){go(q.edit);$('date').closest('section').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
   else if(q.del){asking=q.del;drawLog()}
   else if('no'in q){asking=null;drawLog()}
-  else if(q.yes){b.disabled=true;b.textContent='刪除中…';try{const res=await api('jdDelete',q.yes);delete edits[q.yes];keep();take(res);toast('已刪除 '+md(q.yes))}catch(e){toast('沒有刪除成功，請再試一次')}asking=null;draw()}};
+  else if(q.yes){b.disabled=true;b.textContent='刪除中…';try{const res=await api('jdDelete',q.yes);delete edits[q.yes];keep();take(res);toast('已刪除 '+md(q.yes))}catch(e){toast(e.code==='ERR'||e.code==='DENY'?e.message:'沒有刪除成功，請再試一次')}asking=null;draw()}};
 function report(){
   const r=merged(date),s=stockAt(date,r),ln=g=>F.map((f,j)=>[f.n,g(f,j)]).filter(x=>x[1]).map(x=>x.join(' ')).join('、');
   const mv=MOVE.map(c=>`${c[1]}：${tot(r,c[0])?`${ln(f=>val(r,c[0],f.n))}（共 ${tot(r,c[0])} 桶）`:'無'}`);
@@ -301,42 +301,25 @@ function report(){
   return `${md(date)}（${wd(date)}）仙草凍\n${mv.join('\n')}\n\n存貨\n${st.join('\n')}${r.備註?'\n\n備註：'+r.備註:''}`;
 }
 $('copy').onclick=async()=>{const t=report();$('out')?.remove();try{await navigator.clipboard.writeText(t);toast('已複製，可以貼到 LINE')}catch(e){const a=document.createElement('textarea');a.id='out';a.readOnly=true;a.value=t;$('copy').parentNode.after(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}if(ok)a.remove();toast(ok?'已複製，可以貼到 LINE':'請手動複製下面的文字')}};
-// 營運系統版：用 fetch 呼叫 Apps Script 的 doPost（網址只存在這台裝置，不放在程式碼裡）
-const AK='jellyApi',APIRE=/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/;
-let API='';try{API=localStorage.getItem(AK)||''}catch(e){}
-{const m=/[#&]api=([^&]+)/.exec(location.hash);if(m){const u=decodeURIComponent(m[1]);if(APIRE.test(u)){API=u;try{localStorage.setItem(AK,u)}catch(e){}}history.replaceState(null,'',location.pathname+location.search)}}
-const ACT={jdStatus:'status',jdSetPass:'setPass',jdLogin:'login',jdLoad:'load',jdSave:'save',jdDelete:'delete'};
-const call=async(fn,...a)=>{
-  const q={action:ACT[fn]};
-  if(fn==='jdSetPass'||fn==='jdLogin')q.pass=a[0];else if(fn!=='jdStatus'){q.token=a[0];if(fn==='jdSave')q.changes=a[1];if(fn==='jdDelete')q.date=a[1]}
-  const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(q),redirect:'follow'});
-  if(!r.ok)throw new Error('HTTP '+r.status);
-  const res=await r.json();if(res&&res.error&&fn!=='jdSetPass'&&fn!=='jdLogin')throw new Error(res.error);return res};
-function askApi(msg){state('');$('apibox').hidden=false;$('apiurl').value=API;$('apierr').textContent=msg||''}
-$('apiform').onsubmit=ev=>{ev.preventDefault();const u=$('apiurl').value.trim();if(!APIRE.test(u))return $('apierr').textContent='網址格式不對，要是 https://script.google.com/macros/s/…/exec';API=u;try{localStorage.setItem(AK,u)}catch(e){}$('apibox').hidden=true;state('連線到 Google 中…');boot()};
-const TK='jellyToken',main=document.querySelector('main');let token='',setting=false;
-try{token=localStorage.getItem(TK)||''}catch(e){}
-const setTk=t=>{token=t;try{t?localStorage.setItem(TK,t):localStorage.removeItem(TK)}catch(e){}};
+// 營運系統版：登入與權限走「瀧飲山丘ERP API」（assets/erp-auth.js），每個人用自己的帳號
+const main=document.querySelector('main');
 class NoAuth extends Error{}
-const api=async(fn,...a)=>{const res=await call(fn,token,...a);if(res&&res.auth===false){setTk('');gate(true);throw new NoAuth()}return res};
-function gate(has){setting=!has;ready=false;main.hidden=true;$('dirty').hidden=true;state('');$('gatebox').hidden=false;
-  $('gt').textContent=has?'請輸入通行碼':'設定通行碼';$('gp').textContent=has?'輸入一次後，這台裝置會記住。':'第一次使用，請設一組至少 6 個字的通行碼。之後在其他裝置打開時要輸入。';
-  $('l2').hidden=has;$('p1').autocomplete=has?'current-password':'new-password';$('gb').textContent=has?'進入':'設定並進入';$('p1').value=$('p2').value='';$('gerr').textContent=''}
-$('gate').onsubmit=async ev=>{ev.preventDefault();const p=$('p1').value;
-  if(setting&&p.length<6)return $('gerr').textContent='通行碼至少 6 個字';
-  if(setting&&p!==$('p2').value)return $('gerr').textContent='兩次輸入不一樣';
-  $('gb').disabled=true;$('gerr').textContent='';
-  try{const res=await call(setting?'jdSetPass':'jdLogin',p);if(res.token){setTk(res.token);$('gatebox').hidden=true;$('p1').value=$('p2').value='';state('正在讀取 Google 試算表…');await load()}else $('gerr').textContent=res.error}
-  catch(e){$('gerr').textContent='連不上 Google，請再試一次'}
-  $('gb').disabled=false};
-const take=res=>{main.hidden=false;store=res.days;loaded=Date.now();ready=true;$('sheet').href=res.sheetUrl;$('sheet').hidden=false;state('')};
+const ACT={jdLoad:'jellyLoad',jdSave:'jellySave',jdDelete:'jellyDelete'};
+const api=(fn,a)=>ERPA.call(ACT[fn],fn==='jdSave'?{changes:a}:fn==='jdDelete'?{date:a}:{});
+let P={fields:[],note:false,del:false,full:false};
+function applyPerm(){
+  for(const el of fields){const k=el.dataset.k,ok=k==='備註'?P.note:P.fields.includes(k.split('|')[0]);el.disabled=!ok;el.title=ok?'':'你的帳號不能改這一格'}
+  const any=P.fields.length>0||P.note;$('save').hidden=!any;
+  $('permnote').textContent=P.full?'':any?'你的帳號只能填自己店的盤點，其他格子只能看。':'你的帳號只能看，不能登記。';
+}
+const take=res=>{main.hidden=false;store=res.days;if(res.perm)P=res.perm;applyPerm();loaded=Date.now();ready=true;state('')};
 async function load(){
   const timer=setTimeout(()=>{if(!ready)state('Google 回應比較慢，請再等一下。填好的數字會先留在這台裝置。')},12000);
   try{take(await api('jdLoad'))}catch(e){if(!(e instanceof NoAuth)&&!ready)state('讀不到 Google 試算表，請重新整理這一頁。填好的數字會留在這台裝置。')}
   clearTimeout(timer);if(ready)draw();
 }
 try{edits=JSON.parse(localStorage.getItem(DK))||{}}catch(e){}
-async function boot(){if(!API)return askApi();if(token)return load();try{gate((await call('jdStatus')).hasPass)}catch(e){askApi('連不上這個網址，請確認是最新的部署網址。')}}
+async function boot(){state('請先登入營運系統');await ERPA.ready();state('正在讀取 Google 試算表…');await load()}
 boot();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ready&&!saving&&Date.now()-loaded>60000)load()});
 setInterval(()=>{if(now()!==lastToday){if(date===lastToday&&!edits[date])date=now();lastToday=now();if(ready)draw()}},30000);

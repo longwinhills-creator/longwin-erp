@@ -256,6 +256,9 @@
   E.$('#mods').innerHTML = mods.map(function (m) {
     return '<button type="button" class="tile soon" aria-disabled="true"><span class="code">' + m[0] + '・建置中</span><b>' + m[1] + '</b><span>' + m[2] + '</span></button>';
   }).join('');
+  E.$('#mods').insertAdjacentHTML('afterbegin',
+    '<a class="tile" href="accounts.html"><span class="code">帳號・可以使用</span><b>人員與帳號</b><span>開帳號、設定角色與據點</span></a>' +
+    '<a class="tile" href="jelly.html"><span class="code">M4・可以使用</span><b>仙草凍每日紀錄</b><span>煮製、配送、盤點</span></a>');
 })();
 </script>
 </body>
